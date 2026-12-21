@@ -1,70 +1,102 @@
-Technicien réseaux
+# Bonjour, je suis Alain Donard Mangouta Mekanda 👋
 
-Bienvenue sur mon espace GitHub !
+## Technicien en administration et sécurité des réseaux informatiques
 
-À propos de moi
+Bienvenue sur mon portfolio GitHub !
 
-Je suis étudiant en administration et sécurité des réseaux informatiques au Cégep Limoilou.
+Je suis actuellement étudiant en **Administration et sécurité des réseaux informatiques au Cégep Limoilou**, au Québec.
 
-Je développe progressivement mes compétences dans les domaines suivants :
+Je développe progressivement mes compétences en administration réseau, configuration des équipements Cisco, systèmes informatiques, virtualisation et sécurité informatique.
 
-* Administration des systèmes informatiques.
+Mon objectif est de mettre en pratique mes connaissances à travers des laboratoires, des travaux pratiques et des projets techniques documentés.
 
-* Réseaux informatiques.
+---
 
-* Sécurité des systèmes et des réseaux.
+## 🎓 Formation
 
-* Automatisation des tâches.
+**Cégep Limoilou — Administration et sécurité des réseaux informatiques**
 
-* Support et maintenance informatique.
+Domaines d'apprentissage :
 
-Compétences techniques en développement
+- Administration des réseaux informatiques.
+- Configuration des équipements Cisco.
+- Routage et commutation.
+- Administration des systèmes.
+- Sécurité des réseaux.
+- Virtualisation et environnements informatiques.
 
-Réseaux
+---
 
-* Cisco Packet Tracer
+## 🛠️ Compétences techniques
 
-* Configuration des VLAN
+### Réseaux informatiques
 
-* Routage inter-VLAN
+- Configuration des VLAN et des trunks.
+- Routage inter-VLAN (Router-on-a-Stick).
+- Routage statique et routes par défaut.
+- Routage dynamique : notions et exercices.
+- Protocole HSRP.
+- EtherChannel (LACP et PAgP).
+- Spanning Tree Protocol (STP).
+- PortFast et BPDU Guard.
+- Configuration SSH.
+- VTP.
 
-* Configuration des équipements réseau
+### Systèmes informatiques
 
-Systèmes d'exploitation
+- Windows Server.
+- Linux Ubuntu.
+- Kali Linux.
+- Gestion des utilisateurs et des permissions.
+- Commandes Linux et administration système.
 
-* Linux Ubuntu
+### Outils et environnements
 
-* Windows Server
+- Cisco Packet Tracer.
+- VMware.
+- Git et GitHub.
+- Machines virtuelles.
 
-* Kali Linux
+---
 
-Programmation et automatisation
+## 📁 Projets et travaux pratiques
 
-* Python (notions de base)
+### 1. Architecture réseau Cisco — TP3
 
-* Bash (notions de base)
+**Projet :** conception et configuration d'une architecture réseau d'entreprise.
 
-Mes projets
+Principaux éléments documentés :
 
+- Plan d'adressage IPv4 avec VLSM.
+- Création et configuration des VLAN.
+- Configuration des commutateurs.
+- Routage inter-VLAN.
+- Redondance des passerelles avec HSRP.
+- Routage statique et routes flottantes.
+- Route récapitulative.
+- Service DHCP et relais DHCP.
+- Tests et validation du réseau.
 
-Projet :  Administration Linux   
+👉 [Consulter le projet TP3 — Architecture réseau Cisco](./TP3-architecture-reseau-cisco/README.md)
 
-Description  : Commandes Linux et gestion des utilisateurs                    
+---
 
-Statut : Terminer
+## 🎯 Objectifs professionnels
 
-Projet :  Scripts Bash                
-Description  : Automatisation des tâches administratives                          
-Statut : Terminer
+Je souhaite approfondir mes compétences dans les domaines suivants :
 
-Projet : Windows Server             
-Description  : Administration des serveurs                                        
-Statut : Terminer
+- Administration des infrastructures réseau.
+- Configuration et dépannage des équipements réseau.
+- Sécurité informatique.
+- Administration des systèmes Windows et Linux.
+- Surveillance et maintenance des infrastructures informatiques.
 
-Réseaux Cisco               
-Description  : Configuration et dépannage réseau                                   
-Statut : Terminer
+Je privilégie l'apprentissage pratique, la documentation technique et l'amélioration continue.
 
-Objectif professionnel
+---
 
-Développer mes compétences techniques et pratiques afin d'évoluer dans le domaine de l'administration des réseaux informatiques et de la cybersécurité.
+## 📫 Contact
+
+GitHub : [Consulter mes dépôts](https://github.com/)
+
+Merci de visiter mon portfolio !
