@@ -1,0 +1,147 @@
+# 05 — Tests et validation du réseau
+
+## 1. Objectif
+
+Cette section présente les commandes et les procédures utilisées pour vérifier le fonctionnement du réseau Cisco.
+
+Les tests permettent de contrôler :
+- La communication entre les VLAN.
+- La connectivité entre les routeurs.
+- Le fonctionnement du routage statique.
+- La disponibilité de la passerelle HSRP.
+- Le fonctionnement des liens redondants.
+- La communication avec le réseau externe simulé.
+
+## 2. Vérification des VLAN
+
+Sur les commutateurs Cisco :
+
+```bash
+show vlan brief
+```
+
+Cette commande permet de vérifier :
+- Les VLAN configurés.
+- Les noms des VLAN.
+- Les ports associés à chaque VLAN.
+
+## 3. Vérification des trunks
+
+```bash
+show interfaces trunk
+```
+
+Permet de vérifier les liens trunk et les VLAN autorisés.
+
+## 4. Vérification d'EtherChannel
+
+```bash
+show etherchannel summary
+```
+
+Permet de vérifier l'état des groupes EtherChannel configurés avec LACP ou PAgP.
+
+## 5. Vérification de HSRP
+
+Sur R1 et R2 :
+
+```bash
+show standby brief
+```
+
+Permet de vérifier :
+- Le routeur actif (Active).
+- Le routeur en attente (Standby).
+- Les adresses IP virtuelles.
+- Les groupes HSRP.
+
+## 6. Vérification du routage
+
+Sur les routeurs :
+
+```bash
+show ip route
+```
+
+Cette commande affiche la table de routage.
+
+Pour vérifier les routes statiques :
+
+```bash
+show running-config | include ip route
+```
+
+Pour vérifier les routes récapitulatives sur R-FAI :
+
+```bash
+show ip route 172.20.8.0
+```
+
+## 7. Tests de connectivité
+
+Depuis un poste client :
+
+```bash
+ipconfig
+```
+
+Vérifier que le poste possède :
+- Une adresse IP valide.
+- Un masque de sous-réseau correct.
+- Une passerelle par défaut correspondant à l'adresse virtuelle HSRP.
+
+Tester ensuite la passerelle :
+
+```bash
+ping 172.20.9.254
+```
+
+Tester la communication avec un autre équipement du réseau, puis avec l'adresse externe simulée :
+
+```bash
+ping 203.0.113.1
+```
+
+## 8. Vérification du chemin réseau
+
+```bash
+tracert 203.0.113.1
+```
+
+Cette commande permet d'observer les équipements traversés par les paquets jusqu'à la destination.
+
+Sur un routeur Cisco, utiliser :
+
+```bash
+traceroute 203.0.113.1
+```
+
+## 9. Tests de redondance
+
+Les tests suivants permettent d'évaluer la tolérance aux pannes :
+
+- Vérifier le basculement HSRP en interrompant le routeur actif.
+- Vérifier le retour du routeur prioritaire avec la fonction preempt.
+- Vérifier le comportement d'EtherChannel lorsqu'un lien membre est interrompu.
+- Vérifier la continuité du réseau en cas de panne d'un lien.
+
+**Important :** ces tests doivent être réalisés dans Packet Tracer ou dans un environnement de laboratoire contrôlé.
+
+## 10. Résultats des tests
+
+Les résultats réels doivent être consignés après l'exécution des tests.
+
+| Test | Résultat observé |
+|---|---|
+| Communication entre VLAN | À compléter |
+| Attribution DHCP | À compléter |
+| Passerelle HSRP | À compléter |
+| Routage vers le réseau externe | À compléter |
+| Basculement HSRP | À compléter |
+| Fonctionnement EtherChannel | À compléter |
+
+## 11. Conclusion
+
+Les commandes de vérification permettent de contrôler la configuration des équipements et de diagnostiquer les problèmes de connectivité.
+
+Les tests de redondance permettent également de vérifier la capacité du réseau à maintenir ses services lorsqu'un équipement ou un lien devient indisponible.
