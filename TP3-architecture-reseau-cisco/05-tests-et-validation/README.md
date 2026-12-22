@@ -47,6 +47,7 @@ Sur R1 et R2 :
 
 ```bash
 show standby brief
+![Vérification HSRP sur R1](../images/05-hsrp-r1.png)
 ```
 
 Permet de vérifier :
