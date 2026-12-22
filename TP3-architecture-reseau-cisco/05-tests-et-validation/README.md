@@ -163,6 +163,32 @@ Pour vérifier les routes récapitulatives sur R-FAI :
 show ip route 172.20.8.0
 ```
 
+## Vérification du routage
+
+La commande `show ip route` permet de consulter la table de routage de chaque routeur et de vérifier les réseaux connus.
+
+### Résultat sur R1
+
+R1 possède les réseaux internes directement connectés ainsi qu'une route statique par défaut vers R-FAI.
+
+![Table de routage de R1](../images/11-routage-r1.png)
+
+### Résultat sur R2
+
+R2 possède également les réseaux internes directement connectés ainsi qu'une route statique par défaut vers R-FAI.
+
+![Table de routage de R2](../images/12-routage-r2.png)
+
+### Résultat sur R-FAI
+
+R-FAI possède une route récapitulative vers le réseau interne `172.20.8.0/22`, ainsi que les réseaux directement connectés représentant les liaisons vers R1, R2 et le réseau externe simulé.
+
+![Table de routage de R-FAI](../images/13-routage-r-fai.png)
+
+### Conclusion
+
+Les tables de routage montrent que les routeurs connaissent leurs réseaux directement connectés et leurs routes statiques principales. La route récapitulative permet à R-FAI de joindre les réseaux internes avec une seule entrée de routage.
+
 ## 7. Tests de connectivité
 
 Depuis un poste client :
