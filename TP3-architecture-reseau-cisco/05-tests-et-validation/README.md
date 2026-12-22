@@ -41,6 +41,29 @@ show etherchannel summary
 
 Permet de vérifier l'état des groupes EtherChannel configurés avec LACP ou PAgP.
 
+## Vérification du protocole EtherChannel
+
+La commande `show etherchannel summary` permet de vérifier l'état des agrégations de liens entre les commutateurs.
+
+### Résultat sur S1
+
+S1 possède deux agrégations opérationnelles :
+- Po1 : EtherChannel avec LACP.
+- Po2 : EtherChannel avec PAgP.
+
+![Vérification EtherChannel sur S1](../images/07-etherchannel-s1.png)
+
+### Résultat sur S2
+
+S2 possède une agrégation opérationnelle :
+- Po1 : EtherChannel avec LACP.
+
+![Vérification EtherChannel sur S2](../images/08-etherchannel-s2.png)
+
+### Conclusion
+
+Les résultats confirment que les port-channels sont opérationnels et que les interfaces physiques sont correctement regroupées dans leurs agrégations respectives.
+
 ## 5. Vérification de HSRP
 
 Sur R1 et R2 :
