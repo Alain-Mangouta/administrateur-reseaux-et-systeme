@@ -140,6 +140,18 @@ Les résultats réels doivent être consignés après l'exécution des tests.
 | Basculement HSRP | À compléter |
 | Fonctionnement EtherChannel | À compléter |
 
+### Vérification et validation du protocole HSRP
+
+La commande `show standby brief` a permis de vérifier le fonctionnement du protocole HSRP sur les VLAN 10, 20, 30, 40 et 99.
+
+Les résultats confirment que les routeurs R1 et R2 assurent correctement la redondance des passerelles.
+
+Une anomalie a été détectée sur le sous-interface `GigabitEthernet0/1.99` de R1. L'encapsulation était configurée sur le VLAN natif 999 au lieu du VLAN 99.
+
+Après correction avec `encapsulation dot1Q 99`, les deux routeurs ont retrouvé une communication HSRP normale.
+
+**Résultat :** R1 et R2 occupent les rôles Active et Standby conformément au plan de redondance prévu.
+
 ## 11. Conclusion
 
 Les commandes de vérification permettent de contrôler la configuration des équipements et de diagnostiquer les problèmes de connectivité.
