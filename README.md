@@ -28,6 +28,15 @@ Domaines d'apprentissage :
 ---
 
 ## 🛠️ Compétences techniques
+### Technologies et outils
+
+![Cisco](https://img.shields.io/badge/Cisco-Networking-1BA0D7?logo=cisco&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-Ubuntu-FCC624?logo=linux&logoColor=black)
+![Windows Server](https://img.shields.io/badge/Windows-Server-0078D4?logo=windows&logoColor=white)
+![Python](https://img.shields.io/badge/Python-Basics-3776AB?logo=python&logoColor=white)
+![VMware](https://img.shields.io/badge/VMware-Virtualization-607078?logo=vmware&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-Portfolio-181717?logo=github&logoColor=white)
+![Packet Tracer](https://img.shields.io/badge/Cisco-Packet%20Tracer-1BA0D7?logo=cisco&logoColor=white)
 
 ### Réseaux informatiques
 
