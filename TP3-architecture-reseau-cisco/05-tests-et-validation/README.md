@@ -25,6 +25,28 @@ Cette commande permet de vérifier :
 - Les noms des VLAN.
 - Les ports associés à chaque VLAN.
 
+## Vérification des VLAN et des trunks
+
+### Vérification des VLAN sur S1
+
+La commande `show vlan brief` permet de vérifier la création et l'état des VLAN sur le commutateur S1.
+
+Les VLAN suivants sont présents et actifs :
+
+- VLAN 10 : EMPLOYES
+- VLAN 20 : ADMIN
+- VLAN 30 : SERVEURS
+- VLAN 40 : INVITES
+- VLAN 99 : GESTION
+- VLAN 666 : Reserve
+- VLAN 999 : NATIF
+
+Les ports inutilisés sont affectés au VLAN 666.
+
+![Vérification des VLAN sur S1](../images/09-vlan-s1.png)
+
+
+
 ## 3. Vérification des trunks
 
 ```bash
@@ -32,6 +54,25 @@ show interfaces trunk
 ```
 
 Permet de vérifier les liens trunk et les VLAN autorisés.
+
+### Vérification des trunks sur S1
+
+La commande `show interfaces trunk` permet de vérifier les liaisons trunk.
+
+Les résultats montrent trois interfaces trunking :
+
+- Po1 : EtherChannel LACP.
+- Po2 : EtherChannel PAgP.
+- Gig0/1 : liaison trunk vers le routeur.
+
+Le VLAN natif configuré est le VLAN 999. Les VLAN autorisés sont 10, 20, 30, 40 et 99.
+
+![Vérification des trunks sur S1](../images/10-trunks-s1.png)
+
+### Conclusion
+
+Les VLAN sont créés et actifs sur S1. Les trois liaisons trunk sont opérationnelles et utilisent le VLAN natif 999. La liste des VLAN autorisés est documentée pour faciliter la vérification de la configuration.
+
 
 ## 4. Vérification d'EtherChannel
 
