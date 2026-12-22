@@ -43,11 +43,12 @@ Permet de vérifier l'état des groupes EtherChannel configurés avec LACP ou PA
 
 ## 5. Vérification de HSRP
 
+![Vérification HSRP sur R1](../images/05-hsrp-r1.png)
 Sur R1 et R2 :
 
 ```bash
 show standby brief
-![Vérification HSRP sur R1](../images/05-hsrp-r1.png)
+
 ```
 
 Permet de vérifier :
