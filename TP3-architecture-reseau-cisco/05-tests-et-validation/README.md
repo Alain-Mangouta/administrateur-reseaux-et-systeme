@@ -43,13 +43,8 @@ Permet de vérifier l'état des groupes EtherChannel configurés avec LACP ou PA
 
 ## 5. Vérification de HSRP
 
-Sur R1:
+Sur R1 et R2 :
 
-![Vérification HSRP sur R1](../images/05-hsrp-r1.png)
-
-R2 :
-
-![Vérification HSRP sur R2](../images/06-hsrp-r2.png)
 
 ```bash
 show standby brief
@@ -61,6 +56,26 @@ Permet de vérifier :
 - Le routeur en attente (Standby).
 - Les adresses IP virtuelles.
 - Les groupes HSRP.
+
+## Vérification du protocole HSRP
+
+La commande `show standby brief` permet de vérifier l'état des groupes HSRP sur les routeurs R1 et R2.
+
+### Résultat sur R1
+
+R1 est le routeur actif pour les VLAN 10, 30 et 99. Il est en attente (*Standby*) pour les VLAN 20 et 40.
+
+![Vérification HSRP sur R1](../images/05-hsrp-r1.png)
+
+### Résultat sur R2
+
+R2 est le routeur actif pour les VLAN 20 et 40. Il est en attente (*Standby*) pour les VLAN 10, 30 et 99.
+
+![Vérification HSRP sur R2](../images/06-hsrp-r2.png)
+
+### Conclusion
+
+Les résultats confirment que les cinq groupes HSRP sont opérationnels. Les routeurs R1 et R2 assurent la redondance des passerelles conformément au plan de configuration prévu.
 
 ## 6. Vérification du routage
 
