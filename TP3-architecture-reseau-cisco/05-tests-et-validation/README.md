@@ -446,6 +446,35 @@ Après la réactivation de l'interface FastEthernet0/3 sur S1, la commande `show
 
 ![Retour à l'état normal EtherChannel sur S1](../images/29-etherchannel-retour-normal-s1.png)
 
+---
+
+### Vérification de la connectivité réseau
+
+Pendant que Fa0/3 était désactivée, un test de connectivité a été effectué depuis PC-A vers l'adresse `203.0.113.1`, correspondant à Loopback0 du routeur R-FAI.
+
+Commande exécutée :
+
+```bash
+ping 203.0.113.1
+```
+![Retour à l'état normal EtherChannel sur S1](../images/30-pagp-test-connectivite.png)
+
+Résultat obtenu :
+
+- Paquets envoyés : 4.
+- Paquets reçus : 4.
+- Paquets perdus : 0.
+- Taux de perte : 0 %.
+
+
+### Conclusion
+
+Le test confirme que la communication avec le réseau externe simulé a été maintenue malgré l'indisponibilité d'un des deux liens physiques de l'EtherChannel PAgP.
+
+Le Port-Channel est resté opérationnel grâce au lien physique restant. Après réactivation de Fa0/3, les deux interfaces ont retrouvé leur état opérationnel.
+
+La continuité de la communication est donc validée dans le scénario de panne testé.
+
 ## 10. Résultats des tests
 
 Les résultats réels doivent être consignés après l'exécution des tests.
