@@ -401,6 +401,18 @@ Les commandes `show etherchannel summary` exécutées sur S1 et S2 confirment qu
 
 ![EtherChannel après panne sur S2](../images/25-etherchannel-panne-s2.png)
 
+### Retour à l'état normal après le test EtherChannel
+
+Après la réactivation de l'interface FastEthernet0/1 sur S1, la commande `show etherchannel summary` confirme que les deux interfaces physiques sont de nouveau intégrées dans Po1.
+
+- Fa0/1 : intégrée (`P`).
+- Fa0/2 : intégrée (`P`).
+- Po1 : opérationnel (`SU`).
+
+**Résultat :** l'agrégation EtherChannel LACP a retrouvé son état initial.
+
+![Retour à l'état normal EtherChannel sur S1](../images/26-etherchannel-retour-normal-s1.png)
+
 ## 10. Résultats des tests
 
 Les résultats réels doivent être consignés après l'exécution des tests.
