@@ -8,7 +8,7 @@ L'architecture utilise deux routeurs principaux (R1 et R2) pour assurer la redon
 
 ![Vérification EtherChannel sur S2](../images/01-1-topologie-logique-réseau.png)
 
-![Vérification EtherChannel sur S2](../images/01-topologie-réseau.png)
+![Vérification EtherChannel sur S2](../images/01-topologie-reseau.png)
 
 ## 2. Équipements utilisés
 
