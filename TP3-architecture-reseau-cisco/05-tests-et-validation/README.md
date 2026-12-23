@@ -416,9 +416,9 @@ Après la réactivation de l'interface FastEthernet0/1 sur S1, la commande `show
 ---
 ### Test de panne d'un lien physique — EtherChannel PAgP
 
-Une panne a été simulée en désactivant l'interface FastEthernet0/1 sur S1.
+Une panne a été simulée en désactivant l'interface FastEthernet0/3 sur S1.
 
-Les commandes `show etherchannel summary` exécutées sur S1 et S2 confirment que :
+Les commandes `show etherchannel summary` exécutées sur S1 et S3 confirment que :
 
 - Le port-channel Po2 reste opérationnel (`SU`).
 - Fa0/3 est désactivée (`D`).
@@ -436,7 +436,7 @@ Les commandes `show etherchannel summary` exécutées sur S1 et S2 confirment qu
 
 ### Retour à l'état normal après le test EtherChannel
 
-Après la réactivation de l'interface FastEthernet0/3 sur S1, la commande `show etherchannel summary` confirme que les deux interfaces physiques sont de nouveau intégrées dans Po1.
+Après la réactivation de l'interface FastEthernet0/3 sur S1, la commande `show etherchannel summary` confirme que les deux interfaces physiques sont de nouveau intégrées dans Po2.
 
 - Fa0/3 : intégrée (`P`).
 - Fa0/4 : intégrée (`P`).
