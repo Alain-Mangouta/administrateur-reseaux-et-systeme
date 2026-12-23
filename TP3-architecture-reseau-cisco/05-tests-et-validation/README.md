@@ -214,6 +214,114 @@ Tester la communication avec un autre équipement du réseau, puis avec l'adress
 ping 203.0.113.1
 ```
 
+## Vérification de la connectivité réseau
+
+Cette section présente les tests réalisés pour vérifier la communication entre les postes clients, les passerelles HSRP, les différents VLAN et le réseau externe simulé.
+
+### 1. Vérification de la configuration DHCP
+
+La commande `ipconfig` permet de vérifier les paramètres IPv4 attribués automatiquement aux postes clients.
+
+**PC-A — VLAN 10**
+
+- Adresse IPv4 : `172.20.8.9`
+- Masque : `255.255.254.0`
+- Passerelle : `172.20.9.254`
+
+**PC-B — VLAN 20**
+
+- Adresse IPv4 : `172.20.10.9`
+- Masque : `255.255.255.128`
+- Passerelle : `172.20.10.126`
+
+Les deux postes ont reçu correctement leurs paramètres réseau par DHCP.
+
+### 2. Test de connectivité des passerelles HSRP
+
+Depuis PC-A :
+
+```bash
+ping 172.20.9.254
+```
+
+Résultat : 4 paquets reçus sur 4, soit 0 % de perte.
+
+Depuis PC-B :
+
+```bash
+ping 172.20.10.126
+```
+
+Résultat : 4 paquets reçus sur 4, soit 0 % de perte.
+
+Ces tests confirment que les deux postes communiquent avec leurs passerelles virtuelles HSRP.
+
+### 3. Test de connectivité vers le réseau externe
+
+Depuis PC-A :
+
+```bash
+ping 203.0.113.1
+```
+
+Résultat final : 4 paquets reçus sur 4, soit 0 % de perte.
+
+Depuis PC-B :
+
+```bash
+ping 203.0.113.1
+```
+
+Résultat : 4 paquets reçus sur 4, soit 0 % de perte.
+
+L'adresse `203.0.113.1` correspond à Loopback0 sur le routeur R-FAI et représente le réseau externe simulé.
+
+### 4. Vérification du chemin réseau avec Tracert
+
+Depuis PC-A :
+
+```bash
+tracert 203.0.113.1
+```
+
+Résultat :
+
+- Saut 1 : `172.20.9.253` — R1.
+- Saut 2 : `203.0.113.1` — Loopback0 de R-FAI.
+
+Le chemin réseau est complété en deux sauts.
+
+### 5. Test de communication inter-VLAN
+
+Depuis PC-A vers PC-B :
+
+```bash
+ping 172.20.10.9
+```
+
+Résultat : 4 paquets reçus sur 4, soit 0 % de perte.
+
+Ce test confirme que les postes situés dans les VLAN 10 et 20 peuvent communiquer entre eux grâce au routage inter-VLAN.
+
+### 6. Tableau récapitulatif des résultats
+
+| Test | Résultat |
+|---|---|
+| Attribution DHCP PC-A | Réussi |
+| Attribution DHCP PC-B | Réussi |
+| Ping passerelle PC-A | Réussi |
+| Ping passerelle PC-B | Réussi |
+| Ping externe depuis PC-A | Réussi |
+| Ping externe depuis PC-B | Réussi |
+| Tracert depuis PC-A | Réussi |
+| Communication inter-VLAN | Réussi |
+
+### Conclusion
+
+Les tests réalisés confirment le bon fonctionnement de l'attribution DHCP, des passerelles HSRP, du routage inter-VLAN et de la communication avec le réseau externe simulé.
+
+Les résultats obtenus démontrent que les postes clients peuvent communiquer avec leurs passerelles, entre différents VLAN et avec le réseau externe.
+
 ## 8. Vérification du chemin réseau
 
 ```bash
