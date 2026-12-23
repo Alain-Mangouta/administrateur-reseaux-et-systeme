@@ -6,6 +6,10 @@ Ce projet consiste à mettre en place une architecture réseau comprenant plusie
 
 L'architecture utilise deux routeurs principaux (R1 et R2) pour assurer la redondance des passerelles grâce au protocole HSRP.
 
+![Vérification EtherChannel sur S2](../images/01-1-topologie-logique-réseau.png)
+
+![Vérification EtherChannel sur S2](../images/01-topologie-réseau.png)
+
 ## 2. Équipements utilisés
 
 | Équipement | Rôle |
