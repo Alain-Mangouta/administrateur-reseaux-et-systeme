@@ -477,28 +477,18 @@ La continuité de la communication est donc validée dans le scénario de panne 
 
 ## 10. Résultats des tests
 
-Les résultats réels doivent être consignés après l'exécution des tests.
+Les résultats suivants présentent les vérifications effectuées sur l'architecture réseau TP3.
 
 | Test | Résultat observé |
 |---|---|
-| Communication entre VLAN | À compléter |
-| Attribution DHCP | À compléter |
-| Passerelle HSRP | À compléter |
-| Routage vers le réseau externe | À compléter |
-| Basculement HSRP | À compléter |
-| Fonctionnement EtherChannel | À compléter |
+| Communication entre VLAN | Réussi : communication entre PC-A (VLAN 10) et PC-B (VLAN 20), sans perte de paquets. |
+| Attribution DHCP | Réussi : PC-A et PC-B ont reçu automatiquement leurs paramètres IPv4. |
+| Passerelle HSRP | Réussi : les deux postes communiquent avec leurs passerelles virtuelles respectives. |
+| Routage vers le réseau externe | Réussi : PC-A et PC-B communiquent avec 203.0.113.1. |
+| Basculement HSRP | Réussi :  le test de panne et la vérification de la reprise par R2. |
+| Fonctionnement EtherChannel | Réussi : les agrégations LACP et PAgP sont opérationnelles. La continuité PAgP a été vérifiée avec un lien physique désactivé. |
 
-### Vérification et validation du protocole HSRP
 
-La commande `show standby brief` a permis de vérifier le fonctionnement du protocole HSRP sur les VLAN 10, 20, 30, 40 et 99.
-
-Les résultats confirment que les routeurs R1 et R2 assurent correctement la redondance des passerelles.
-
-Une anomalie a été détectée sur le sous-interface `GigabitEthernet0/1.99` de R1. L'encapsulation était configurée sur le VLAN natif 999 au lieu du VLAN 99.
-
-Après correction avec `encapsulation dot1Q 99`, les deux routeurs ont retrouvé une communication HSRP normale.
-
-**Résultat :** R1 et R2 occupent les rôles Active et Standby conformément au plan de redondance prévu.
 
 ## 11. Conclusion
 
