@@ -342,6 +342,8 @@ Les résultats obtenus démontrent que les postes clients peuvent communiquer av
 tracert 203.0.113.1
 ```
 
+![Vérification du chemin réseau depuis PC-A](../images/20-tracert-pc-a.png)
+
 Cette commande permet d'observer les équipements traversés par les paquets jusqu'à la destination.
 
 Sur un routeur Cisco, utiliser :
@@ -360,6 +362,14 @@ Les tests suivants permettent d'évaluer la tolérance aux pannes :
 - Vérifier la continuité du réseau en cas de panne d'un lien.
 
 **Important :** ces tests doivent être réalisés dans Packet Tracer ou dans un environnement de laboratoire contrôlé.
+
+### Test de basculement HSRP — VLAN 10
+
+Après l'arrêt de l'interface GigabitEthernet0/1.10 sur R1, R2 est automatiquement devenu le routeur actif pour le VLAN 10.
+
+L'adresse IP virtuelle `172.20.9.254` est conservée.
+
+![Basculement HSRP sur R2](../images/22-hsrp-failover-r2.png)
 
 ## 10. Résultats des tests
 
