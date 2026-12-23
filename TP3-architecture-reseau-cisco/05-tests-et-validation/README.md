@@ -371,6 +371,36 @@ L'adresse IP virtuelle `172.20.9.254` est conservée.
 
 ![Basculement HSRP sur R2](../images/22-hsrp-failover-r2.png)
 
+### Retour à l'état normal après le basculement
+
+Après la réactivation de l'interface `GigabitEthernet0/1.10` sur R1, le protocole HSRP a permis à R1 de reprendre automatiquement son rôle de routeur actif grâce à la commande `preempt`.
+
+Sur R2, la commande `show standby brief` confirme que R2 est redevenu le routeur en attente (*Standby*) pour le VLAN 10.
+
+![Retour à l'état normal HSRP sur R2](../images/23-hsrp-retour-normal-r2.png)
+
+**Résultat :** le basculement vers R2 et le retour automatique vers R1 ont été validés.
+
+### Test de panne d'un lien physique — EtherChannel LACP
+
+Une panne a été simulée en désactivant l'interface FastEthernet0/1 sur S1.
+
+Les commandes `show etherchannel summary` exécutées sur S1 et S2 confirment que :
+
+- Le port-channel Po1 reste opérationnel (`SU`).
+- Fa0/1 est désactivée (`D`).
+- Fa0/2 reste intégrée dans l'agrégation (`P`).
+
+**Résultat :** EtherChannel maintient son fonctionnement malgré la perte d'un des deux liens physiques.
+
+**Vérification sur S1 :**
+
+![EtherChannel après panne sur S1](../images/24-etherchannel-panne-s1.png)
+
+**Vérification sur S2 :**
+
+![EtherChannel après panne sur S2](../images/25-etherchannel-panne-s2.png)
+
 ## 10. Résultats des tests
 
 Les résultats réels doivent être consignés après l'exécution des tests.
