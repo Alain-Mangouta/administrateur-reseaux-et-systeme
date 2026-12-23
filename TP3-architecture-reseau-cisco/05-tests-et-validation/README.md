@@ -228,11 +228,16 @@ La commande `ipconfig` permet de vérifier les paramètres IPv4 attribués autom
 - Masque : `255.255.254.0`
 - Passerelle : `172.20.9.254`
 
+![Configuration IP de PC-A](../images/14-ipconfig-pc-a.png)
+
+
 **PC-B — VLAN 20**
 
 - Adresse IPv4 : `172.20.10.9`
 - Masque : `255.255.255.128`
 - Passerelle : `172.20.10.126`
+
+![Configuration IP de PC-B](../images/15-ipconfig-pc-b.png)
 
 Les deux postes ont reçu correctement leurs paramètres réseau par DHCP.
 
@@ -244,6 +249,8 @@ Depuis PC-A :
 ping 172.20.9.254
 ```
 
+![Ping de la passerelle depuis PC-A](../images/16-ping-pc-a-passerelle.png)
+
 Résultat : 4 paquets reçus sur 4, soit 0 % de perte.
 
 Depuis PC-B :
@@ -251,6 +258,7 @@ Depuis PC-B :
 ```bash
 ping 172.20.10.126
 ```
+![Ping de la passerelle depuis PC-B](../images/17-ping-pc-b-passerelle.png)
 
 Résultat : 4 paquets reçus sur 4, soit 0 % de perte.
 
@@ -264,6 +272,8 @@ Depuis PC-A :
 ping 203.0.113.1
 ```
 
+![Ping externe depuis PC-A](../images/18-ping-pc-a-externe.png)
+
 Résultat final : 4 paquets reçus sur 4, soit 0 % de perte.
 
 Depuis PC-B :
@@ -271,6 +281,8 @@ Depuis PC-B :
 ```bash
 ping 203.0.113.1
 ```
+
+![Ping externe depuis PC-B](../images/19-ping-pc-b-externe.png)
 
 Résultat : 4 paquets reçus sur 4, soit 0 % de perte.
 
@@ -283,6 +295,7 @@ Depuis PC-A :
 ```bash
 tracert 203.0.113.1
 ```
+![Traceroute depuis PC-A](../images/20-tracert-pc-a.png)
 
 Résultat :
 
@@ -293,11 +306,12 @@ Le chemin réseau est complété en deux sauts.
 
 ### 5. Test de communication inter-VLAN
 
-Depuis PC-A vers PC-B :
+Depuis PC-B vers PC-A :
 
 ```bash
 ping 172.20.10.9
 ```
+![Test de communication inter-VLAN entre PC-B et PC-A](../images/21-ping-inter-vlan.png)
 
 Résultat : 4 paquets reçus sur 4, soit 0 % de perte.
 
