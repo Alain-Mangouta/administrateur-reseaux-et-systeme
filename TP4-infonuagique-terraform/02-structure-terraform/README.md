@@ -5,9 +5,9 @@ Le projet est organisé en quatre fichiers Terraform.
 
 ## Organisation des fichiers
 
-- `main.tf` : définition des ressources du projet.
 - `provider.tf` : configuration du fournisseur.
 - `variables.tf` : déclaration des variables.
+- `main.tf` : définition des ressources du projet.
 - `Outputs.tf` : déclaration des valeurs de sortie.
 
 ## Arborescence
@@ -15,11 +15,11 @@ Le projet est organisé en quatre fichiers Terraform.
 
 TP4-infonuagique-terraform/
 
-├── main.tf
-
 ├── provider.tf
 
 ├── variables.tf
+
+├── main.tf 
 
 └── Outputs.tf
 
