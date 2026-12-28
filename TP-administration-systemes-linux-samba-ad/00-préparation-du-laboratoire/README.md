@@ -112,3 +112,113 @@ Depuis un client du réseau interne : `ssh adminlab@192.168.10.1`.
 Instantané : `02-reseau-ok`.
 
 
+# Création du domaine Samba AD
+
+**Objectif :** faire de `serveurdc` le contrôleur du domaine `serveur2.lan`.
+
+| Élément | Valeur |
+|---|---|
+| Domaine (realm) | `SERVEUR2.LAN` |
+| Nom court (NetBIOS) | `SERVEUR2` |
+| Serveur | `serveurdc.serveur2.lan` |
+| Adresse interne | `192.168.10.1` (`eth1`) |
+
+Avant de commencer : faire un point de contrôle Hyper-V de la VM.
+
+## 1. Préparer le nom du serveur
+
+```bash
+ip -br a                 # eth1 doit avoir 192.168.10.1
+resolvectl status eth0   # noter l'adresse du serveur DNS actuel
+sudo nano /etc/hosts
+```
+
+Remplacer la ligne `127.0.1.1` par :
+
+```
+192.168.10.1   serveurdc.serveur2.lan   serveurdc
+```
+
+```bash
+hostname -f              # serveurdc.serveur2.lan
+```
+
+
+## 2. Installer les paquets
+
+```bash
+sudo apt update
+sudo apt install -y samba-ad-dc krb5-user bind9-dnsutils
+```
+
+Si des questions Kerberos s'affichent : royaume `SERVEUR2.LAN`, serveurs `serveurdc.serveur2.lan`.
+
+
+## 3. Préparer les services
+
+```bash
+sudo systemctl disable --now smbd nmbd winbind
+sudo systemctl mask smbd nmbd winbind
+sudo systemctl unmask samba-ad-dc
+sudo systemctl enable samba-ad-dc
+sudo mv /etc/samba/smb.conf /etc/samba/smb.conf.orig
+```
+
+## 4. Créer le domaine
+
+```bash
+sudo samba-tool domain provision --realm=SERVEUR2.LAN --domain=SERVEUR2 \
+  --server-role=dc --dns-backend=SAMBA_INTERNAL --use-rfc2307 \
+  --host-ip=192.168.10.1 \
+  --option="interfaces=lo eth1" --option="bind interfaces only=yes"
+
+sudo samba-tool user setpassword Administrator
+```
+
+
+## 5. Configurer le DNS
+
+```bash
+sudo nano /etc/samba/smb.conf
+```
+
+Dans `[global]`, régler la ligne suivante avec l'adresse notée à l'étape 1 :
+
+```
+dns forwarder = ADRESSE_DNS_NOTEE
+```
+
+```bash
+sudo systemctl disable --now systemd-resolved
+sudo unlink /etc/resolv.conf
+sudo nano /etc/resolv.conf
+```
+
+Contenu :
+
+```
+nameserver 127.0.0.1
+search serveur2.lan
+```
+
+
+## 6. Démarrer le domaine
+
+```bash
+sudo cp -f /var/lib/samba/private/krb5.conf /etc/krb5.conf
+sudo systemctl start samba-ad-dc
+systemctl status samba-ad-dc
+```
+
+
+## 7. Vérifier
+
+| Commande | Résultat attendu |
+|---|---|
+| `sudo samba-tool domain level show` | informations sur `serveur2.lan` |
+
+
+![Vérifications](../images/07-verifications.png)
+
+
+[Documentation Ubuntu : Samba AD DC](https://ubuntu.com/server/docs/how-to/samba/provision-samba-ad-controller/)
