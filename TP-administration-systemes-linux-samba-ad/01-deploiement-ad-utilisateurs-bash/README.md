@@ -64,23 +64,13 @@ nslookup serveur2.lan
 Add-Computer -DomainName serveur2.lan -NewName clientwin -Credential SERVEUR2\Administrator -Restart
 ```
 
-![Jonction au domaine](../images/05-02-jonction.png)
 
 Après le redémarrage, choisir **Autre utilisateur** et se connecter avec `SERVEUR2\christian_chef`.
 
-```powershell
-whoami
-whoami /groups
-```
+
 
 ![Connexion d'un utilisateur du domaine](../images/05-03-connexion.png)
 
-Sur le serveur :
 
-```bash
-sudo samba-tool computer list
-```
-
-![Ordinateurs du domaine](../images/05-04-ordinateurs.png)
 
 
