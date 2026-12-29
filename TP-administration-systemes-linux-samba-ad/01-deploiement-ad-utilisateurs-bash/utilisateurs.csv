@@ -1,0 +1,15 @@
+login;motdepasse;departement
+christian_chef;Motedepasse.etape1;Ventes_Marketing
+employe1_vm;Motedepasse.etape1;Ventes_Marketing
+employe2_vm;Motedepasse.etape1;Ventes_Marketing
+chef_finances;Motedepasse.etape1;Finances
+commis_finances;Motedepasse.etape1;Finances
+preposee_paye;Motedepasse.etape1;Finances
+chef_ti;Motedepasse.etape1;Technologies_Information
+analyste_ti;Motedepasse.etape1;Technologies_Information
+responsable_bd;Motedepasse.etape1;Technologies_Information
+responsable_reseau;Motedepasse.etape1;Technologies_Information
+directeur;Motedepasse.etape1;Direction
+adjointe;Motedepasse.etape1;Direction
+receptionniste;Motedepasse.etape1;Direction
+secretaire;Motedepasse.etape1;Direction
